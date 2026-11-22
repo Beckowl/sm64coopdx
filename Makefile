@@ -855,6 +855,14 @@ endif
 # Zlib
 LDFLAGS += -lz
 
+# libffi
+CFLAGS += $(shell pkg-config libffi --cflags)
+ifeq ($(WINDOWS_BUILD),1)
+  LDFLAGS += $(shell pkg-config libffi --static --libs)
+else
+  LDFLAGS += $(shell pkg-config libffi --libs)
+endif
+
 # Update checker library
 ifeq ($(WINDOWS_BUILD),1)
   LDFLAGS += -lwininet
